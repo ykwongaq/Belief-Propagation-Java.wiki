@@ -60,3 +60,29 @@ Create factor take three argument:
 1. Name of the factor, which is used to distinguish each factor (which is optional).
 2. Probability/Weight distribution of each every state. This distribution is represented by [Nd4j] array (`distribution1`, `distribution2`)
 3. Random variables that involves in this factor.
+
+# Step 5 : Add factors to graph
+```
+// Add factors into graph
+factorGraph.addFactor(factor1);
+factorGraph.addFactor(factor2);
+factorGraph.addFactor(factor3);
+```
+
+# Step 6 : Add edges between factor and random variables
+```
+// Automatically link edges between related random variables and factors
+factorGraph.fillEdges();
+```
+
+# Step 7 : Run Belief Propagation
+```
+// Prepare belief propagation
+BeliefPropagation<DefaultEdge> beliefPropagation = new BeliefPropagation<>(factorGraph);
+Message message = beliefPropagation.getBelief(b);
+
+System.out.println("Probability for b_1: " + message.getDistribution().getDouble(0));
+System.out.println("Probability for b_2: " + message.getDistribution().getDouble(1));
+```
+
+The full example code can be found in [Main.java](src/main/java/wyk/bp)
