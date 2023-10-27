@@ -84,5 +84,4 @@ Message message = beliefPropagation.getBelief(b);
 System.out.println("Probability for b_1: " + message.getDistribution().getDouble(0));
 System.out.println("Probability for b_2: " + message.getDistribution().getDouble(1));
 ```
-
-The full example code can be found in [Main.java](src/main/java/wyk/bp/Main.java)
+The full example code can be found in [Main.java](https://github.com/ykwongaq/Belief-Propagation-Java/blob/master/src/main/java/wyk/bp/Main.java)
