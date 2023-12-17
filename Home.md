@@ -42,23 +42,23 @@ double[][] distribution1 = {
         {2.0d, 3.0d},
         {6.0d, 4.0d},
 };
-Factor factor1 = new Factor("f1", Nd4j.create(distribution1), a, b);
+Factor factor1 = new Factor("f1", HDArray.create(distribution1), a, b);
 
 // Create factor 2
 double[][][] distribution2 = {
         {{7.0d, 2.0d, 3.0d}, {1.0d, 5.0d, 2.0d}},
         {{8.0d, 3.0d, 9.0d}, {6.0d, 4.0d, 2.0d}},
 };
-Factor factor2 = new Factor("f2", Nd4j.create(distribution2), b, d, c);
+Factor factor2 = new Factor("f2", HDArray.create(distribution2), b, d, c);
 
 // Create factor 3
 double[] distribution3 = {5.0d, 1.0d, 9.0d};
-Factor factor3 = new Factor("f3", Nd4j.create(distribution3), c);
+Factor factor3 = new Factor("f3", HDArray.create(distribution3), c);
 ```
 Create factor take three argument:
 
 1. Name of the factor, which is used to distinguish each factor (which is optional).
-2. Probability/Weight distribution of each every state. This distribution is represented by [Nd4j] array (`distribution1`, `distribution2`)
+2. Probability/Weight distribution of each every state. This distribution is represented by [HDArray] array (`distribution1`, `distribution2`)
 3. Random variables that involves in this factor.
 
 ### Step 5 : Add factors to graph
